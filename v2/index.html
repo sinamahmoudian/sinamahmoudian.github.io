@@ -29,6 +29,8 @@ img{display:block;max-width:100%}
 <style>
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;pointer-events:none}
 header>*{pointer-events:auto}
+header .brand,header .ghost{transition:color .3s,text-shadow .3s}
+header.dk .brand,header.dk .ghost{color:var(--ink);text-shadow:none}
 .brand{font-weight:900;font-size:16px;text-decoration:none;display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 .brand i{width:9px;height:9px;border-radius:50%;background:var(--r);display:inline-block}
 .hl{display:flex;gap:10px;align-items:center}
@@ -118,7 +120,7 @@ header>*{pointer-events:auto}
 .ro li::before{content:"";position:absolute;right:0;top:.75em;width:10px;height:10px;border-radius:50%;background:var(--s)}
 @media(max-width:820px){.rg{grid-template-columns:1fr}.mega{width:70%}.st{grid-template-columns:1fr}}
 </style>
-<section class="ro" id="rowads">
+<section class="ro lt" id="rowads">
   <div class="wrap">
     <div class="lbl"><b>##</b>الرواد · از خرداد ۱۴۰۲ تا امروز</div>
     <div class="rg">
@@ -180,7 +182,7 @@ header>*{pointer-events:auto}
 .card p{font-size:15px;opacity:.8}
 @media(max-width:820px){.mg{grid-template-columns:1fr}.bust{width:55%}}
 </style>
-<section class="mind" id="mind">
+<section class="mind lt" id="mind">
   <div class="wrap mg">
     <img class="bust" id="bust" src="bust.webp" alt="مجسمهٔ نیم‌تنهٔ گچی با عینک گرد که از سرش سرخس روییده">
     <div>
@@ -206,7 +208,7 @@ header>*{pointer-events:auto}
 .medal{width:min(100%,440px);margin:0 auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.18));will-change:transform}
 @media(max-width:820px){.hg{grid-template-columns:1fr}.medal{width:65%}}
 </style>
-<section class="hon">
+<section class="hon lt">
   <div class="wrap hg">
     <div>
       <div class="lbl"><b>##</b>افتخار</div>
@@ -268,7 +270,7 @@ header>*{pointer-events:auto}
           <a href="mailto:sina.mahmoudian.darvishani@gmail.com" dir="ltr">sina.mahmoudian.darvishani@gmail.com</a>
           <a href="tel:+989125842257" dir="ltr">+98 912 584 2257</a>
           <a href="https://www.linkedin.com/in/sina-mahmoudian-a36998233/" target="_blank" rel="noopener"><span>لینکدین</span>Sina Mahmoudian</a>
-          <a href="https://x.com/saunnure" target="_blank" rel="noopener"><span>ایکس</span>@saunnure</a>
+          <a href="https://x.com/saunnure" target="_blank" rel="noopener"><span>ایکس</span><bdi dir="ltr">@saunnure</bdi></a>
         </div>
       </div>
       <img class="phone" id="phone" src="phone.webp" alt="تلفن قدیمی زعفرانی رنگ">
@@ -305,9 +307,10 @@ menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const giant=document.getElementById('giant');
 const par=['mega','bust','medal','phone'].map(id=>document.getElementById(id));
-let tk=false;
+let tk=false;const hd=document.querySelector('header'),lts=[...document.querySelectorAll('.lt')];
 function frame(){
  tk=false;const h=innerHeight;
+ hd.classList.toggle('dk',lts.some(s=>{const b=s.getBoundingClientRect();return b.top<40&&b.bottom>40}));
  const r=mt.getBoundingClientRect();
  const p=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.35)));
  const n=Math.round(p*words.length);
